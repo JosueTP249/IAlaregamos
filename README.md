@@ -163,6 +163,53 @@ df = pd.read_csv("afluencia_limpia.csv.gz", parse_dates=["fecha"], dtype={"linea
 3. Obtener el catálogo de estaciones con coordenadas.
 4. Hacer el clustering de estaciones y luego el modelo de pronóstico.
 
+## Estructura del repositorio y entorno de desarrollo
+
+```
+IAlaregamos/
+├── data/        # CSV crudos y limpios (no se suben a Git)
+├── notebooks/   # Exploración y modelado en Jupyter
+├── api/         # API con FastAPI que sirve el modelo
+├── web/         # App web (frontend)
+├── pyproject.toml, uv.lock, .python-version   # Definición del entorno
+└── verificar_entorno.py                       # Prueba rápida del entorno
+```
+
+Los datos no se versionan: cada quien descarga los CSV del portal y los guarda en `data/`. Los modelos entrenados (`*.joblib`, `*.pkl`) tampoco se suben.
+
+### Levantar el entorno en otra computadora
+
+1. Instala [uv](https://docs.astral.sh/uv/). En Windows (PowerShell):
+
+   ```powershell
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   ```
+
+   En macOS o Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+
+2. Clona el repositorio y entra a la carpeta:
+
+   ```bash
+   git clone https://github.com/JosueTP249/IAlaregamos.git
+   cd IAlaregamos
+   ```
+
+3. Crea el entorno con las versiones exactas de `uv.lock` (uv descarga Python si hace falta):
+
+   ```bash
+   uv sync
+   ```
+
+4. Comprueba que todo funciona; debe terminar con `Entorno OK`:
+
+   ```bash
+   uv run python verificar_entorno.py
+   ```
+
+5. En VS Code: `Ctrl+Shift+P` → **Python: Select Interpreter** → elige el de `.venv` (`.venv\Scripts\python.exe` en Windows). En los notebooks, selecciona ese mismo kernel.
+
+Para agregar una librería usa `uv add nombre` (o `uv add --dev nombre` si solo sirve para desarrollo) y sube los cambios de `pyproject.toml` y `uv.lock`.
+
 ## Fuente de los datos
 
 Portal de datos abiertos de la Ciudad de México: [Afluencia diaria del Metro CDMX](https://datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx). Revisa la licencia vigente en el portal antes de redistribuir los datos.
